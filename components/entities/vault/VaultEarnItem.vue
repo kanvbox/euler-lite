@@ -4,7 +4,6 @@ import { computeSupplyApyBreakdown, type EulerEarn } from '@eulerxyz/euler-v2-sd
 import { formatAssetValue } from '~/utils/sdk-prices'
 import { useEulerProductOfVault, useEulerEntitiesOfEarnVault } from '~/composables/useEulerLabels'
 import { isVaultRecentlyAdded, getEarnVaultDescription } from '~/utils/eulerLabelsUtils'
-import { getEulerLabelEntityLogo } from '~/entities/euler/labels'
 import { getVaultIntrinsicApyInfo } from '~/utils/vault-intrinsic-apy'
 import { isVaultBlockedByCountry } from '~/composables/useGeoBlock'
 import { formatNumber, formatCompactUsdValue } from '~/utils/string-utils'
@@ -24,10 +23,6 @@ const entityName = computed(() => {
   if (entities.length === 1) return entities[0].name
   if (entities.length === 2) return `${entities[0].name} & ${entities[1].name}`
   return `${entities[0].name} & others`
-})
-const entityLogos = computed(() => {
-  if (!entityName.value || entities.length === 0) return []
-  return entities.map(e => getEulerLabelEntityLogo(e.logo))
 })
 const { getBalance, isLoading: isBalancesLoading } = useWallets()
 const { settings } = useUserSettings()
@@ -221,18 +216,14 @@ const supplyApyModalData = computed(() => ({
           v-else-if="entityName"
           class="flex items-center gap-6"
         >
-          <BaseAvatar
-            class="icon--20"
+          <ManagerEntityLink
+            :entities="entities"
             :label="entityName"
-            :src="entityLogos"
-          />
-          <span
-            class="text-p2 text-content-primary truncate"
-            data-id="data-point"
+            span-link
+            text-class="text-p2 text-content-primary hover:text-accent-600 underline transition-colors truncate"
             :data-key="vault.address.toLowerCase()"
             data-field="capital-allocator"
-            :data-value="entityName"
-          >{{ entityName }}</span>
+          />
         </div>
         <div
           v-else
@@ -321,14 +312,13 @@ const supplyApyModalData = computed(() => ({
             />
             Unknown
           </div>
-          <template v-else-if="entityName">
-            <BaseAvatar
-              class="icon--20"
-              :label="entityName"
-              :src="entityLogos"
-            />
-            <span class="text-p2 text-content-primary truncate">{{ entityName }}</span>
-          </template>
+          <ManagerEntityLink
+            v-else-if="entityName"
+            :entities="entities"
+            :label="entityName"
+            span-link
+            text-class="text-p2 text-content-primary hover:text-accent-600 underline transition-colors truncate"
+          />
           <div
             v-else
             class="text-p2 text-content-primary"

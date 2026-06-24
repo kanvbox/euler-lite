@@ -3,7 +3,6 @@ import type { EVault, EVaultCollateral, SecuritizeCollateralVault } from '@euler
 import { useEulerEntitiesOfVault } from '~/composables/useEulerLabels'
 import { getProductByVault, getProductKeyByVault, isVaultGovernanceLimited } from '~/utils/eulerLabelsUtils'
 import { useVaultRegistry } from '~/composables/useVaultRegistry'
-import { getEulerLabelEntityLogo } from '~/entities/euler/labels'
 import { isVaultBlockedByCountry } from '~/composables/useGeoBlock'
 import { autoLink } from '~/utils/autoLink'
 import { getExplorerLink } from '~/utils/block-explorer'
@@ -217,17 +216,10 @@ const supplyCapPercentageDisplay = computed(() => {
               class="flex items-center gap-8"
               :class="{ 'opacity-20': isGovernanceLimited }"
             >
-              <BaseAvatar
-                :label="entity.name"
-                :src="getEulerLabelEntityLogo(entity.logo)"
-                class="!w-28 !h-28"
+              <ManagerEntityLink
+                :entities="[entity]"
+                avatar-class="!w-28 !h-28"
               />
-              <a
-                :href="entity.url"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-p2 text-content-primary underline"
-              >{{ entity.name }}</a>
             </div>
           </div>
           <VaultTypeChip
