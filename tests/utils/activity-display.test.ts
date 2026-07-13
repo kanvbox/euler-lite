@@ -6,6 +6,7 @@ import {
   formatActivityEventLabel,
   formatActivityTimestamp,
   formatActivityValuation,
+  getAccountActivityFilterOptions,
   getActivityAssetAddressLabel,
   getActivityAssetLabel,
   getActivityChangeEntries,
@@ -21,6 +22,17 @@ const VAULT = '0x0000000000000000000000000000000000000002' as const
 const SHARES = '0x0000000000000000000000000000000000000003' as const
 
 describe('activity display helpers', () => {
+  it('returns the six portfolio account category filters in display order', () => {
+    expect(getAccountActivityFilterOptions()).toEqual([
+      { value: 'lending', label: 'Lending', categories: ['lending'] },
+      { value: 'borrowing', label: 'Borrowing', categories: ['borrowing'] },
+      { value: 'swaps', label: 'Swaps', categories: ['swaps'] },
+      { value: 'liquidations', label: 'Liquidations', categories: ['liquidations'] },
+      { value: 'account', label: 'Account', categories: ['account'] },
+      { value: 'rewards', label: 'Rewards', categories: ['rewards'] },
+    ])
+  })
+
   it('returns vault-specific category filters with category-accurate labels', () => {
     expect(getVaultActivityFilterOptions('evk')).toEqual([
       { value: 'lending-borrowing', label: 'Lending and borrowing', categories: ['lending', 'borrowing'] },
