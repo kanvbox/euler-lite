@@ -66,12 +66,7 @@ EXPOSE ${APP_PORT}
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
   CMD ["/nodejs/bin/node", "-e", "fetch('http://localhost:'+process.env.PORT+'/api/internal/tenderly/status',{headers:{'cf-connecting-ip':'127.0.0.1'}}).then(r=>{if(!r.ok)throw r.status}).catch(()=>process.exit(1))"]
 
-# Doppler injects all secrets at runtime via DOPPLER_TOKEN, DOPPLER_PROJECT, DOPPLER_CONFIG env vars.
-# server/plugins/chain-config.ts scans env vars and injects chain config via render:html hook.
-#
-# ENTRYPOINT [] overrides distroless default (/nodejs/bin/node) so Doppler
-# can be the primary process. Doppler must be a statically linked binary
-# since distroless has no shell or dynamic linker beyond what Node needs.
-# Verify with: docker run --rm <image> ./doppler --version
+# POC Railway deployment injects env vars directly through Railway rather than Doppler.
+# Start Nuxt directly so the service does not require DOPPLER_TOKEN at runtime.
 ENTRYPOINT []
-CMD ["./doppler", "run", "--", "/nodejs/bin/node", ".output/server/index.mjs"]
+CMD ["/nodejs/bin/node", ".output/server/index.mjs"]
